@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECLIC - Nos Réseaux</title>
+    <link rel="icon" href="icon.jpg" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-image: url('images.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            position: relative;
+            padding: 10px;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .container {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 95%;
+            position: relative;
+            z-index: 2;
+            border: 2px solid #FFD700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 15px 35px rgba(30, 64, 175, 0.25),
+                inset 0 2px 10px rgba(255, 255, 255, 0.8);
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+            overflow: hidden;
+            border: 3px solid #3b82f6;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 2px solid rgba(59, 130, 246, 0.6);
+            border-radius: 50%;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            padding-right: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e40af;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(30, 64, 175, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.4;
+            max-width: 280px;
+        }
+
+        .tagline span {
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .social-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .social-item:hover::before {
+            left: 100%;
+        }
+
+        .social-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 217, 0, 0.5);
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-item.full-width {
+            flex-direction: row;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-item.full-width .social-icon {
+            margin-bottom: 0;
+            font-size: 1.2rem;
+        }
+
+        .facebook { background: linear-gradient(135deg, #1877f2, #0d5bc4); }
+        .instagram { background: linear-gradient(45deg, #833AB4, #FD1D1D); }
+        .youtube { background: linear-gradient(135deg, #ff0000, #cc0000); }
+        .twitter { background: linear-gradient(135deg, #1DA1F2, #0d8bdc); }
+        .email { background: linear-gradient(135deg, #34d399, #059669); }
+        .website { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+        .developer-section {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 217, 0, 0.3);
+            text-align: center;
+        }
+
+        .developer-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .developer-contact {
+            color: #FFD700;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .developer-info {
+            color: #ccc;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .dev-social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .dev-link {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+        }
+
+        .dev-link:hover {
+            transform: translateY(-3px);
+            background: #FFD700;
+            color: #000;
+        }
+
+        .signature {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 1.5rem;
+                width: 95%;
+                margin: 5px;
+            }
+
+            .logo-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-image {
+                width: 60px;
+                height: 60px;
+                padding-right: 10px;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .brand-name {
+                font-size: 1.5rem;
+            }
+
+            .tagline {
+                font-size: 0.8rem;
+                max-width: 90%;
+            }
+
+            .social-grid {
+                gap: 0.8rem;
+            }
+
+            .social-item {
+                padding: 0.8rem;
+            }
+
+            .social-icon {
+                font-size: 1.2rem;
+            }
+
+            .social-name {
+                font-size: 0.75rem;
+            }
+
+            .social-item.full-width .social-icon {
+                font-size: 1rem;
+            }
+
+            .developer-section {
+                margin-top: 1rem;
+                padding-top: 1rem;
+            }
+
+            .developer-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .developer-contact {
+                font-size: 0.75rem;
+            }
+
+            .developer-info {
+                font-size: 0.7rem;
+            }
+
+            .dev-link {
+                width: 30px;
+                height: 30px;
+            }
+
+            .signature {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <!-- OPTION 1: Remplacez "logo.png" par le nom de votre fichier image -->
+                    <img src="logo.png" alt="Logo DECLIC" class="logo-image">
+                    
+                    <!-- OPTION 2: Si vous n'avez pas d'image, supprimez la ligne ci-dessus et décommentez celle ci-dessous -->
+                    <!-- <div class="logo-text">D</div> -->
+                </div>
+            </div>
+            <h1 class="brand-name">DECLIC</h1>
+            <p class="tagline">
+                <span>Développement</span> • <span>Citoyenneté</span> • <span>Leadership</span>
+            </p>
+        </div>
+        
+        <div class="social-grid">
+            <a href="https://www.facebook.com/DeclicSud/?_rdr" class="social-item facebook">
+                <i class="fab fa-facebook social-icon"></i>
+                <span class="social-name">Facebook</span>
+            </a>
+            
+            <a href="https://www.instagram.com/declicsud?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" class="social-item instagram">
+                <i class="fab fa-instagram social-icon"></i>
+                <span class="social-name">Instagram</span>
+            </a>
+            
+            <a href="https://www.youtube.com/@DeclicSud" class="social-item youtube">
+                <i class="fab fa-youtube social-icon"></i>
+                <span class="social-name">YouTube</span>
+            </a>
+            
+            <a href="https://x.com/DECLICsud" class="social-item twitter">
+                <i class="fab fa-twitter social-icon"></i>
+                <span class="social-name">X</span>
+            </a>
+            
+            <a href="mailto:declicsud@gmail.com" class="social-item email full-width">
+                <i class="fas fa-envelope social-icon"></i>
+                <span class="social-name">declicsud@gmail.com</span>
+            </a>
+            
+            <a href="https://www.declicsud.org" class="social-item website full-width">
+                <i class="fas fa-globe social-icon"></i>
+                <span class="social-name">Site Web Officiel</span>
+            </a>
+        </div>
+        
+        <!-- <div class="developer-section">
+            <div class="developer-badge">
+                <i class="fas fa-code" style="margin-right: 0.5rem;"></i>
+                DÉVELOPPÉ PAR TECHPULSE
+            </div>
+            <p class="developer-contact">+221 76 852 37 60</p>
+            <p class="developer-info">Solutions digitales sur mesure pour les organisations à impact social</p>
+            
+            <div class="dev-social-links">
+                <a href="mailto:amzaprod@gmail.com" class="dev-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/cheikhna-ndiaye-6866b9289" class="dev-link" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://www.instagram.com/amza7449/" class="dev-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            
+            <p class="signature">Réalisé avec passion • 2025</p>
+        </div> -->
+    </div>
+</body>
+</html>
